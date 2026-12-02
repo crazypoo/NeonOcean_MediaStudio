@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+output/
+recordings/
+*.mp4
+*.mov
+*.mkv
+*.sqlite*
+credentials/
