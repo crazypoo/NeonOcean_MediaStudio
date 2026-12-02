@@ -1,0 +1,29 @@
+name: MediaStudio CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: media-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: python -m unittest discover -s tests -v
+      - name: Synthetic test fixture only (not promotional footage)
+        run: |
+          ffmpeg -v error -f lavfi -i testsrc2=size=320x180:rate=30 -t 1 -c:v libx264 -pix_fmt yuv420p /tmp/fixture.mp4
+          python studio.py /tmp/fixture.mp4 --out /tmp/media-drafts --seconds 15
+          python -c "import json; from pathlib import Path; p=Path('/tmp/media-drafts'); m=json.loads((p/'manifest.json').read_text()); assert len(m['posts'])==6; assert all(x['state']=='draft' and x['published_url'] is None for x in m['posts']); assert all((p/x['video']).is_file() for x in m['posts'])"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 /tmp/media-drafts/portrait.mp4)" = "1080,1920"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 /tmp/media-drafts/landscape.mp4)" = "1920,1080"
