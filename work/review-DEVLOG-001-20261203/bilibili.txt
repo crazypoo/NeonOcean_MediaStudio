@@ -1,0 +1,5 @@
+一个人用树莓派做了一个虚拟海洋馆｜开发日志01
+
+我是独立开发者，正在用树莓派和 iPhone 开发 NeonOcean。这是开发中原型的真实录像，希望打造一个拥有自主行为和生命历程的虚拟海洋世界。欢迎提出建议。项目：https://github.com/crazypoo/NeonOcean_Raspberry
+
+NeonOcean,树莓派,独立开发,电子海洋馆

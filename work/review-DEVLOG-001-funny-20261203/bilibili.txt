@@ -1,0 +1,5 @@
+一台树莓派突然开始“上班”了？｜NeonOcean 开发日志 #001
+
+我本来只是想让树莓派跑个海洋模拟，结果它开始认真营业了……手机点一点，桌面上就出现了一片会自己运行的虚拟海洋。NeonOcean 还在开发中，欢迎围观这座小海洋继续闹腾。项目地址：https://github.com/crazypoo/NeonOcean_Raspberry
+
+NeonOcean,树莓派,独立开发,极客DIY,数码科技,虚拟海洋馆,开发日志
