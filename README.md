@@ -18,3 +18,7 @@ Exports 1080p landscape and portrait MP4 (letterboxed, no audio), Chinese/Englis
 Use only recordings you own and review for private information. Do not commit footage, credentials, OAuth tokens or session cookies. Describe development builds as work in progress; do not present simulations as observations of real marine animals. Do not bypass platform restrictions. No changes to the aquarium repositories are needed.
 
 See [prelaunch plan](docs/prelaunch.md).
+
+## Current launch scope
+
+Phase one is Bilibili, Xiaohongshu and Douyin only. Other platforms are paused. See [domestic launch preparation](docs/domestic-launch.md) for the branded video workflow and review-only SAU command plan.
