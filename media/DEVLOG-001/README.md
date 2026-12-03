@@ -4,6 +4,7 @@
 
 - `final/devlog-001-zh-CN-portrait.mp4`：1080×1920 竖屏成片，约 20 秒。
 - `covers/`：B 站、小红书、抖音三种封面。
+- `covers/douyin-devlog-001-3x4.jpg`：符合 SAU 抖音竖版封面参数的 3:4 封面。
 - `covers/neonocean-logo-v2.png`：本次重新设计的透明背景 Logo。
 - `subtitles/zh-CN.ass`：简体中文字幕时间轴。
 
