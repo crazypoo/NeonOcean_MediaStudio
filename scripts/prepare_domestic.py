@@ -17,8 +17,11 @@ POSTS = {
 TAGS = "NeonOcean,树莓派,独立开发,电子海洋馆"
 
 def sha256(p):
+    h = hashlib.sha256()
     with p.open("rb") as f:
-        return hashlib.file_digest(f, "sha256").hexdigest()
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
 
 def build_plan(landscape, portrait, sau, account, tid=None):
     result = []
