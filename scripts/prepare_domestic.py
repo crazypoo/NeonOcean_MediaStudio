@@ -7,14 +7,16 @@ import shlex
 from pathlib import Path
 
 POSTS = {
-    "bilibili": ("一个人用树莓派做了一个虚拟海洋馆｜开发日志01",
-        "我是独立开发者，正在用树莓派和 iPhone 开发 NeonOcean。这是开发中原型的真实录像，希望打造一个拥有自主行为和生命历程的虚拟海洋世界。欢迎提出建议。项目：https://github.com/crazypoo/NeonOcean_Raspberry"),
-    "xiaohongshu": ("我用树莓派做了个海洋馆",
-        "不用换水的虚拟海洋馆，正在一点点开发中。一个独立开发者的桌面海洋实验，今天先分享真实运行画面。你希望海洋馆里出现什么生物？"),
-    "douyin": ("一台树莓派，创造一片海洋",
-        "一个人的虚拟海洋世界 NeonOcean，仍在开发中。关注后续生态模拟与手机互动的开发记录。"),
+    "bilibili": ("一台树莓派突然开始“上班”了？｜NeonOcean 开发日志 #001",
+        "我本来只是想让树莓派跑个海洋模拟，结果它开始认真营业了……手机点一点，桌面上就出现了一片会自己运行的虚拟海洋。NeonOcean 还在开发中，欢迎围观这座小海洋继续闹腾。项目地址：https://github.com/crazypoo/NeonOcean_Raspberry",
+        "NeonOcean,树莓派,独立开发,极客DIY,数码科技,虚拟海洋馆,开发日志"),
+    "xiaohongshu": ("我只是测试树莓派，没想到它当上海洋馆馆长了😂",
+        "本来只是想测试一下树莓派，结果它开始认真管理自己的虚拟海洋了。手机点一点，桌面上就多了一片会自己运行的小世界。你觉得下一位海洋住客应该是谁？🐟",
+        "NeonOcean,树莓派,科技DIY,桌面科技,虚拟海洋馆,独立开发,海洋实验"),
+    "douyin": ("救命，我的树莓派开始养鱼了？🐟",
+        "树莓派：今天也要努力营业。一个人开发的 NeonOcean 虚拟海洋馆，手机点一点，海洋就开始上班了。后面还会继续增加更多生态玩法。",
+        "NeonOcean,树莓派,科技,极客DIY,电子海洋馆,开发日常,人工生命"),
 }
-TAGS = "NeonOcean,树莓派,独立开发,电子海洋馆"
 
 def sha256(p):
     h = hashlib.sha256()
@@ -25,18 +27,18 @@ def sha256(p):
 
 def build_plan(portrait, sau, account, tid, covers):
     result = []
-    for platform, (title, desc) in POSTS.items():
+    for platform, (title, desc, tags) in POSTS.items():
         video = portrait
         args = [str(sau), platform, "upload-video", "--account", account,
                 "--file", str(video), "--title", title, "--desc", desc,
-                "--tags", TAGS]
+                "--tags", tags]
         if platform == "bilibili":
             args += ["--tid", str(tid)]
         args += ["--thumbnail-portrait" if platform == "douyin" else "--thumbnail",
                  str(covers[platform])]
         result.append({"platform": platform, "state": "draft",
                        "blocked": False,
-                       "title": title, "description": desc, "tags": TAGS,
+                       "title": title, "description": desc, "tags": tags,
                        "file": str(video), "cover": str(covers[platform]),
                        "sha256": sha256(video),
                        "argv_preview": args, "shell_preview": shlex.join(args),
@@ -76,7 +78,7 @@ def main():
     a.out.mkdir(parents=True, exist_ok=False)
     (a.out / "review.json").write_text(json.dumps({"mode":"review_only","posts":plan}, ensure_ascii=False, indent=2), encoding="utf-8")
     for post in plan:
-        (a.out / (post["platform"] + ".txt")).write_text(post["title"] + "\n\n" + post["description"] + "\n\n" + TAGS + "\n", encoding="utf-8")
+        (a.out / (post["platform"] + ".txt")).write_text(post["title"] + "\n\n" + post["description"] + "\n\n" + post["tags"] + "\n", encoding="utf-8")
     print("Three local drafts prepared. No upload or publication performed.")
 
 if __name__ == "__main__":
