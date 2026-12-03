@@ -1,0 +1,18 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: NeonOcean,PingFang SC,58,&H00FFFFFF,&H00FFFFFF,&H00102A45,&H99041B2C,0,0,0,0,100,100,0,0,3,2,0,2,72,72,250,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.40,NeonOcean,,0,0,0,,嘿，来看看我的小海洋实验室！
+Dialogue: 0,0:00:03.40,0:00:08.10,NeonOcean,,0,0,0,,一台树莓派，加上一块小小的屏幕，\N正在把海洋搬到桌面上。
+Dialogue: 0,0:00:08.10,0:00:13.20,NeonOcean,,0,0,0,,我做的不是普通动画，\N而是一个会自己运行的虚拟海洋世界。
+Dialogue: 0,0:00:13.20,0:00:17.20,NeonOcean,,0,0,0,,NeonOcean 还在成长，\N欢迎来看看下一步会发生什么。
+Dialogue: 0,0:00:17.20,0:00:20.05,NeonOcean,,0,0,0,,一个人，一台树莓派，一片海洋。
